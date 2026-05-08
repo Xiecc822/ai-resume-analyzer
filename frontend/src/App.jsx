@@ -102,8 +102,7 @@ export default function App() {
     const formData = new FormData();
     formData.append("file", file);
     try {
-      const res = await fetch("http://127.0.0.1:8000/analyze", { method: "POST", body: formData });
-      const data = await res.json();
+      const res = await fetch("https://ai-resume-analyzer-production-eebb.up.railway.app/analyze", { method: "POST", body: formData });      const data = await res.json();
       setSections(parseAnalysis(data.analysis));
     } catch {
       setError("Something went wrong. Make sure the backend is running.");
